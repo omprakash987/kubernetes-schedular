@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Pod
+
+metadata:
+  name: testpod
+
+spec:
+  schedulerName: intelligent-scheduler
+
+  containers:
+    - name: nginx
+      image: nginx

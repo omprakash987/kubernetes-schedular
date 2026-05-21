@@ -1,0 +1,37 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: loadtest
+
+spec:
+  replicas: 5
+
+  selector:
+    matchLabels:
+      app: loadtest
+
+  template:
+
+    metadata:
+      labels:
+        app: loadtest
+
+    spec:
+
+      schedulerName: intelligent-scheduler
+
+      containers:
+        - name: stress
+
+          image: polinux/stress
+
+          command:
+            - stress
+
+          args:
+            - "--cpu"
+            - "2"
+
+            - "--timeout"
+            - "120"
